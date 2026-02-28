@@ -1,0 +1,16 @@
+{
+  "name": "bill-parser",
+  "version": "1.0.0",
+  "description": "Extract structured data from Australian electricity and gas bill PDFs",
+  "bin": {
+    "bill-parser": "./bin/bill-parser.js"
+  },
+  "scripts": {
+    "start": "node bin/bill-parser.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "pdf-parse": "^1.1.1"
+  }
+}
