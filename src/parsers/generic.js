@@ -139,6 +139,18 @@ function parseUsage(text) {
   return null;
 }
 
+// Biller Code and Ref always appear together: "Biller Code: XXXX" followed closely by "Ref: YYYY".
+// Anchoring on Biller Code avoids false-positive matches on non-BPAY "Ref:" occurrences.
+function parseBpay(text) {
+  const m = /biller\s*code\s*:?\s*(\d{4,8})[\s\S]{0,80}?\bRef\s*:?\s*([\d][\d ]*)/i.exec(text);
+  if (!m) return null;
+  return {
+    billerCode: m[1].trim(),
+    // Normalise display spaces (e.g. "5000 2972 9554" → "500029729554")
+    reference: m[2].replace(/\s+/g, ''),
+  };
+}
+
 function parseTariffType(text) {
   // Require a colon so we only match structured labels like "Tariff type: …" or "Tariff: EA302",
   // not prose occurrences like "…discuss a Network Tariff Review."
@@ -181,6 +193,7 @@ function parse(text) {
     usage: parseUsage(text),
     tariffType: parseTariffType(text),
     utilityType: detectUtilityType(text),
+    bpay: parseBpay(text),
     parserUsed: name,
   };
 }

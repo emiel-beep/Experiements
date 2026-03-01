@@ -180,3 +180,37 @@ describe('energyaustralia parser', () => {
     assert.equal(energyAustralia.parse(text).totalAmountDue, 120.00);
   });
 });
+
+// ---------------------------------------------------------------------------
+// BPAY extraction
+// ---------------------------------------------------------------------------
+
+describe('BPAY extraction', () => {
+  test('extracts biller code and reference (no space after colon)', () => {
+    const text = 'BPAY\nBiller Code:747428\nRef:5000 2972 9554';
+    const result = generic.parse(text);
+    assert.deepEqual(result.bpay, { billerCode: '747428', reference: '500029729554' });
+  });
+
+  test('extracts biller code and reference (space after colon)', () => {
+    const text = 'Biller Code: 238097\nRef: 2182146632991';
+    const result = generic.parse(text);
+    assert.deepEqual(result.bpay, { billerCode: '238097', reference: '2182146632991' });
+  });
+
+  test('normalises spaced reference ("1000 5066 1145 44" → "10005066114544")', () => {
+    const text = 'Biller code: 97410\nRef: 1000 5066 1145 44';
+    const result = generic.parse(text);
+    assert.deepEqual(result.bpay, { billerCode: '97410', reference: '10005066114544' });
+  });
+
+  test('bpay is null when no biller code present', () => {
+    const result = generic.parse('Some bill with no BPAY info');
+    assert.equal(result.bpay, null);
+  });
+
+  test('bpay is null when biller code present but no ref', () => {
+    const result = generic.parse('Biller Code: 123456');
+    assert.equal(result.bpay, null);
+  });
+});

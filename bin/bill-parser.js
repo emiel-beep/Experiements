@@ -11,7 +11,7 @@ const { findParser } = require('../src/parsers');
 const CSV_HEADERS = [
   'file_name', 'retailer', 'accountNumber', 'nmi', 'mirn',
   'billingPeriodStart', 'billingPeriodEnd', 'totalAmountDue',
-  'usage', 'tariffType', 'utilityType',
+  'usage', 'tariffType', 'utilityType', 'bpayBillerCode', 'bpayReference',
 ];
 
 function expandTilde(p) {
@@ -42,6 +42,8 @@ function resultToRow(fileName, result) {
     usage,
     result.tariffType,
     result.utilityType,
+    result.bpay?.billerCode,
+    result.bpay?.reference,
   ].map(escapeCSV).join(',');
 }
 
