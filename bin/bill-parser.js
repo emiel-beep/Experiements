@@ -9,7 +9,7 @@ const { extractText } = require('../src/extractText');
 const { findParser } = require('../src/parsers');
 
 const CSV_HEADERS = [
-  'file_name', 'retailer', 'accountNumber', 'nmi', 'mirn',
+  'bill_name', 'retailer', 'accountNumber', 'nmi', 'mirn',
   'billingPeriodStart', 'billingPeriodEnd', 'totalAmountDue',
   'usage', 'tariffType', 'utilityType', 'bpayBillerCode', 'bpayReference',
 ];
@@ -30,8 +30,9 @@ function escapeCSV(value) {
 
 function resultToRow(fileName, result) {
   const usage = result.usage ? `${result.usage.amount} ${result.usage.unit}` : '';
+  const billName = result.nmi ?? result.mirn ?? fileName;
   return [
-    fileName,
+    billName,
     result.retailer,
     result.accountNumber,
     result.nmi,
