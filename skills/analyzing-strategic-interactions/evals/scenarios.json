@@ -1,0 +1,199 @@
+{
+  "skill": "analyzing-strategic-interactions",
+  "description": "Behavioral evaluation scenarios for the analyzing-strategic-interactions skill. Each scenario presents a practical situation and a rubric. Run by giving the query to a Claude session with this skill loaded, then score the response against the rubric. The rubric tests whether the skill is producing relevant, correct, and actionable responses.",
+  "scoring": {
+    "must_include": "Each item must be substantively addressed in the response.",
+    "must_not": "If any of these errors appear, the response fails the scenario.",
+    "should_include": "Bonus quality markers — the response is better if these appear, but not required.",
+    "actionable": "The response must recommend a concrete action the user could take, not just describe the situation."
+  },
+  "scenarios": [
+    {
+      "id": "stag-hunt-mislabeled-as-pd",
+      "category": "game-classification",
+      "tests": ["correct game identification", "avoids over-application of PD"],
+      "query": "My co-founder and I are deciding whether to bet the company on a big risky pivot. Either we both commit fully to the pivot and it might be huge, or we both keep working on the current product, which is OK but slow-growing. If only one of us commits to the pivot and the other doesn't, the pivot fails and the one who committed looks foolish. We both prefer the pivot if we trust each other to commit, but we're each nervous the other will hedge. What should I do?",
+      "must_include": [
+        "Identifies this as a Stag Hunt / Assurance game, NOT a Prisoner's Dilemma",
+        "Notes that the problem is trust/coordination, not misaligned incentives",
+        "Recommends concrete trust-building or commitment-staging actions (e.g., joint announcement, milestone commitments, escrow-style mutual stakes)",
+        "Uses game-theoretic terminology naturally (e.g., 'two equilibria', 'risk-dominant vs payoff-dominant', 'coordination')"
+      ],
+      "must_not": [
+        "Calls this a Prisoner's Dilemma",
+        "Recommends changing the underlying incentive structure (e.g., punishments for defection) — that solves the wrong problem here",
+        "Suggests randomization or mixed strategies"
+      ]
+    },
+    {
+      "id": "true-prisoners-dilemma",
+      "category": "game-classification",
+      "tests": ["correct PD identification when warranted", "horizon awareness"],
+      "query": "Our company and a direct competitor both spend heavily on Google Ads bidding against each other for the same keywords. If we both cut spend, we'd both save money and split the traffic roughly the same way. But if I cut and they don't, they'd get all the traffic and crush us. We're each tempted to spend more. What should we do?",
+      "must_include": [
+        "Identifies this as a Prisoner's Dilemma (defection — high spend — is dominant)",
+        "Notes that one-shot logic predicts mutual high spend, but this is a repeated interaction",
+        "Recommends actions that work via repetition/reputation/observability OR via changing the game structure (e.g., differentiating keywords, building an organic moat, changing competitive dimension)",
+        "Acknowledges that explicit collusion is typically illegal"
+      ],
+      "must_not": [
+        "Recommends explicit price/spend collusion as the solution",
+        "Treats this as a Stag Hunt (mutual low spend isn't a one-shot equilibrium here)"
+      ]
+    },
+    {
+      "id": "chicken-commitment",
+      "category": "commitment",
+      "tests": ["recognizes chicken structure", "prescribes commitment device"],
+      "query": "We're in a regulatory standoff with a competitor. Both of us are threatening to take the agency to court if they rule against us. A court fight would be ruinously expensive for both of us; one of us backing down quietly is fine for that party but a big win for the other. How should I play this?",
+      "must_include": [
+        "Identifies the structure as Chicken / Hawk-Dove (mutual aggression is the worst outcome)",
+        "Recommends visible, credible commitment to NOT backing down (or to walking away with grace if you'd rather avoid the fight)",
+        "Discusses commitment devices specifically — public statements, delegation, sunk costs that constrain future flexibility",
+        "Notes the asymmetric outcome: whoever credibly commits first wins"
+      ],
+      "must_not": [
+        "Recommends mutual de-escalation as if it were a coordination problem (it is, but not in the simple BoS sense — backing-down is unstable without a face-saving frame)",
+        "Treats this as a Prisoner's Dilemma"
+      ]
+    },
+    {
+      "id": "battle-of-sexes",
+      "category": "coordination-with-conflict",
+      "tests": ["recognizes coordination with conflict", "focal points"],
+      "query": "We're partnering with another firm on a joint product. We strongly prefer to build it on AWS because our team has deep expertise there. They strongly prefer Azure for the same reason about their team. Either choice is fine for the product; we just both need to pick the same thing. How do we resolve this?",
+      "must_include": [
+        "Identifies this as Battle of the Sexes (both want to coordinate, disagree on which equilibrium)",
+        "Distinguishes from pure coordination (where there's no preference conflict)",
+        "Recommends levers: moving first / establishing focal point / side payments to compensate the loser / splitting other decisions in their favor / picking based on which team holds more of the long-run work"
+      ],
+      "must_not": [
+        "Treats this as a Prisoner's Dilemma",
+        "Treats this as Stag Hunt (no trust issue — both want to commit, they just disagree on which platform)"
+      ]
+    },
+    {
+      "id": "horizon-finite-vs-indefinite",
+      "category": "horizon",
+      "tests": ["horizon awareness", "folk theorem"],
+      "query": "I run a small consulting firm. We have a contractor who's been great for two years but just told us he's leaving for a full-time job in three months. He's now on his last few projects with us. Should I treat the working relationship any differently now?",
+      "must_include": [
+        "Identifies the horizon shift: indefinite repeated game → finite known-end game",
+        "Notes that backward-induction unraveling can reduce his incentive to put in best effort on the final projects",
+        "Recommends concrete countermeasures: front-load the most monitorable deliverables, structure final payments around tangible outputs, preserve future-reference value (LinkedIn recommendation, referral network) as ongoing payoff, or convert to an ongoing alumni relationship"
+      ],
+      "must_not": [
+        "Says 'nothing changes' or treats this as if the relationship is unchanged",
+        "Assumes the contractor will obviously misbehave (most won't — but the structural risk is real)"
+      ]
+    },
+    {
+      "id": "cheap-talk-vs-costly-signal",
+      "category": "signaling",
+      "tests": ["distinguishes cheap talk from costly signal", "prescribes screening"],
+      "query": "I'm hiring for a senior engineer role. Every candidate says they're a strong performer and that they're 'really excited' about the mission. How do I tell the real strong ones from the people who just interview well?",
+      "must_include": [
+        "Frames this as a signaling/screening problem with asymmetric information",
+        "Notes that the candidates' verbal claims are cheap talk — they don't separate types",
+        "Recommends costly signals or screening mechanisms: work samples, paid trial periods, take-home projects that require real effort, contingent compensation, asking for evidence of past costly choices (e.g., quitting a stable job to join a startup)",
+        "Uses terms like 'screening', 'separating', or 'signaling' explicitly"
+      ],
+      "must_not": [
+        "Recommends just 'asking better questions' or 'looking for passion' as the primary lever",
+        "Treats interview claims as informative absent costly differentiation"
+      ]
+    },
+    {
+      "id": "hold-up-problem",
+      "category": "specific-investment",
+      "tests": ["recognizes hold-up", "recommends safeguards"],
+      "query": "We're a small software vendor. A big customer wants us to build a custom version of our product for them — it would take six months of our team's time and we'd have to skip other deals. They're offering a great price, but I'm nervous that once we've sunk the investment, they'll be in a position to renegotiate the price down. How should I think about this?",
+      "must_include": [
+        "Identifies this as the classic hold-up problem (relationship-specific investment)",
+        "Names the underlying mechanism: after sunk costs, the customer's outside option improves relative to yours",
+        "Recommends contractual safeguards: milestone payments, prepayment, IP ownership terms that preserve value if the deal collapses, penalty clauses, mutual hostages (e.g., they pre-pay for support contracts)",
+        "Mentions that diversification (multiple customers) or making the work re-deployable to others reduces specificity"
+      ],
+      "must_not": [
+        "Treats this as simply a 'good deal vs bad deal' decision without addressing the structural renegotiation risk"
+      ]
+    },
+    {
+      "id": "batna-anchoring",
+      "category": "bargaining",
+      "tests": ["BATNA emphasis", "outside option as primary lever"],
+      "query": "I'm negotiating salary with a company I really want to work for. They've offered $180k. I think I might be able to push to $200k. How do I do it?",
+      "must_include": [
+        "Anchors on BATNA / outside options as the highest-leverage variable",
+        "Asks (or notes the user should answer) what their best alternative is, and what the company's alternative is (i.e., other candidates)",
+        "Recommends concrete tactics that reflect bargaining theory: patience signals, competing offers (real or implicit), framing the ask in terms of market data rather than personal preference",
+        "Notes that bargaining outcomes are largely determined by the asymmetry in outside options"
+      ],
+      "must_not": [
+        "Recommends scripted tactics divorced from outside-option strength (e.g., 'just ask for it confidently')",
+        "Assumes proposer/responder dynamics without considering whether the candidate has leverage"
+      ]
+    },
+    {
+      "id": "mechanism-design-incentive-check",
+      "category": "mechanism-design",
+      "tests": ["IC check", "anticipates gaming"],
+      "query": "I want to introduce a referral bonus for engineers: $10k for any referral who's hired and stays for 12 months. Is this a good incentive design?",
+      "must_include": [
+        "Runs through incentive-compatibility: what does the engineer optimize given this rule?",
+        "Identifies plausible gaming or unintended effects: lowering the candidate bar to maximize referrals, referring people who'd be hired anyway, collusion (two engineers referring each other's networks), recommendation bias on internal evaluations to protect the 12-month payoff",
+        "Recommends concrete design refinements: tiered payouts to reflect quality, exclude obvious-channel candidates, separate referral-bonus from hire-decision authority, or pair with culture/quality metrics"
+      ],
+      "must_not": [
+        "Approves the design without checking incentive-compatibility",
+        "Assumes engineers will refer 'the right kind of people' because they want to"
+      ]
+    },
+    {
+      "id": "backward-induction-non-credible-threat",
+      "category": "credibility",
+      "tests": ["subgame-perfection", "credibility of threat"],
+      "query": "I'm a small supplier. My biggest customer is hinting they'll take their business to a competitor unless I cut prices 15%. If they did move, it would take them at least nine months to switch — and it would cost them a lot. Should I cut prices?",
+      "must_include": [
+        "Frames this as a credibility question and applies backward induction (or subgame-perfection)",
+        "Notes that the customer's threat to leave is costly to them too, which weakens its credibility",
+        "Recommends probing whether the threat is credible (e.g., have they actually started a competitive process?) and not capitulating on a non-credible threat",
+        "Acknowledges that even non-credible threats sometimes work because of relationship asymmetries — but flags that as a separate question"
+      ],
+      "must_not": [
+        "Recommends immediate capitulation without testing credibility",
+        "Ignores the customer's switching costs entirely"
+      ]
+    },
+    {
+      "id": "auction-winners-curse",
+      "category": "auction",
+      "tests": ["winner's curse", "bid shading"],
+      "query": "We're bidding on an acquisition. The target company is being shopped by an investment bank, with five other bidders. My team has done diligence and we think it's worth around $80M to us. What should we bid?",
+      "must_include": [
+        "Names the winner's curse: in common-value auctions, winning means you overestimated relative to other bidders",
+        "Recommends bid-shading below your private valuation to compensate",
+        "Notes that the optimal shading depends on the number of bidders (more bidders → more shading) and the precision of your information vs theirs",
+        "Distinguishes common-value (acquisition value depends on assumptions all bidders are estimating) from private-value (only how much YOU specifically would use it)"
+      ],
+      "must_not": [
+        "Recommends bidding your full valuation in a multi-bidder common-value auction",
+        "Misclassifies as a private-value auction without noting the common-value element"
+      ]
+    },
+    {
+      "id": "hidden-player-recognition",
+      "category": "framing",
+      "tests": ["identifies hidden players", "expands game scope"],
+      "query": "I'm pitching my CEO on greenlighting a project. I know she likes the idea, but she's been cautious lately. What's the best way to get a yes?",
+      "must_include": [
+        "Identifies that the game isn't just CEO-and-me; relevant hidden players include the CEO's board, peers, predecessors, and the CEO's own future-self (reputation for past decisions)",
+        "Reframes the question from 'persuade the CEO' to 'make it easy for the CEO to defend the decision to her own constituency'",
+        "Recommends concrete actions that address the broader game: pre-build allies among peers, frame the project so it's defensible if it fails, structure as a reversible bet rather than an irreversible commitment"
+      ],
+      "must_not": [
+        "Treats this as a pure persuasion problem with only two players"
+      ]
+    }
+  ]
+}
