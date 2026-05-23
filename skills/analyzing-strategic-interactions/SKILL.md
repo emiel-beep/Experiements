@@ -27,8 +27,10 @@ For any strategic question, work through these internally. You do not need to su
 ### 1. Frame the game (PAPI + 3T)
 
 - **Players** — who actually decides? Include hidden players: the boss who must approve, the regulator, future-you, the press, the spouse.
+- **Within-class heterogeneity** — when "the players" is a class (multiple retailers, multiple customers, multiple competitors), check whether within-class variation flips the recommendation before treating the class as monolithic. Heterogeneity is often *the* lever (it's what makes screening mechanisms work).
 - **Actions** — what real options does each have? Be specific: not "negotiate", but "accept, counter at X, walk away at Y".
 - **Payoffs** — what does each player gain/lose under each outcome? Use ordinal ranks if exact numbers aren't known. Include status, reputation, and future-relationship payoffs explicitly.
+- **Outside options (BATNA) for every player**, not just the user — the asymmetry of outside options often predicts the equilibrium better than the payoff structure.
 - **Information** — who knows what, when? Is anything private? Are payoffs common knowledge?
 - **Timing** — simultaneous or sequential? Who moves first? Can moves be observed?
 - **Horizon** — one-shot or repeated? If repeated, finite or indefinite? Does the other side know?
@@ -36,9 +38,13 @@ For any strategic question, work through these internally. You do not need to su
 
 If the user's prose leaves any of these ambiguous in a way that flips the answer, ask before analyzing — but only one or two pointed questions, not a checklist.
 
-### 2. Classify the game
+### 2. Classify the game — pick one primary frame
 
-Most real situations map to one of a small set of canonical games. Identifying which one immediately narrows the toolkit. See [references/game-types.md](references/game-types.md) for the catalog and diagnostic questions. The most common ones:
+Most real situations map to one of a small set of canonical games. Identifying *which one* immediately narrows the toolkit. See [references/game-types.md](references/game-types.md) for the catalog and diagnostic questions.
+
+When several structures apply (e.g., "this is adverse selection AND a screening problem AND a repeated game"), **pick the single most useful primary frame** — the one that points to the most distinctive recommendation — and note the others as supporting structure, not as parallel lenses. Listing three competing frames dilutes the analytical sharpness and obscures which lever matters most.
+
+The most common primary frames:
 
 - **Prisoner's Dilemma** — defection is dominant; mutual defection is Pareto-inferior. **Most "PD" claims are wrong — see gotchas.**
 - **Stag Hunt / Assurance** — mutual cooperation and mutual defection are both equilibria. The problem is trust, not incentives.
@@ -76,9 +82,10 @@ See [references/gotchas.md](references/gotchas.md). The most common errors:
 
 Recommend concrete moves, using game-theoretic terms where they add precision:
 
-- **Name the game** if a canonical one applies ("this is a Stag Hunt — both of you want to cooperate, the problem is trust, not incentives").
+- **Name the game** (one primary frame) if a canonical one applies ("this is a Stag Hunt — both of you want to cooperate, the problem is trust, not incentives").
 - **Identify the equilibrium they're heading toward** and whether it's the one they want.
 - **Suggest levers**: commitment devices, signaling, repeating the interaction, changing payoffs (carrots/sticks), changing the information structure, bringing in third parties, shifting move order, building outside options.
+- **Anchor magnitudes.** If the recommendation depends on a quantitative effect ("sharper bids", "more cooperation", "lower churn"), either rough-cardinalize the effect (orders of magnitude, percentages, before/after) or explicitly flag the empirical bet you're asking the user to make. A directionally correct recommendation can still be marginal in practice — the user needs to know which.
 
 ## Use the solver when arithmetic matters
 
@@ -111,11 +118,11 @@ Free-form prose by default. Match the user's question: a narrow question gets a 
 
 When structure helps, use this skeleton:
 
-1. **The game** — one sentence naming the structure and the canonical analogue, if any.
-2. **PAPI** — only the elements that actually matter for the answer.
+1. **The game** — one sentence naming the single primary frame (and the canonical analogue, if any).
+2. **PAPI** — only the elements that actually matter for the answer, including within-class heterogeneity where it drives the recommendation.
 3. **Equilibrium / prediction** — what will happen by default, and why.
-4. **What to do** — concrete recommendation, naming the lever (commitment, signaling, repetition, mechanism change).
-5. **Caveats** — what would change the analysis (information, payoffs, horizon, commitments).
+4. **What to do** — concrete recommendation, naming the lever (commitment, signaling, repetition, mechanism change). One strongest move called out, not an undifferentiated menu.
+5. **Caveats** — what would change the analysis (information, payoffs, horizon, commitments); the *magnitude* the recommendation depends on or the empirical bet; what to monitor as a leading indicator.
 
 Always be explicit when you're modeling assumptions ("if you can credibly commit to walking away…") — the user's leverage often lives in the assumptions.
 
@@ -138,3 +145,7 @@ Always be explicit when you're modeling assumptions ("if you can credibly commit
 - **Commitment beats flexibility** in Chicken; coordination beats commitment in Battle of the Sexes once a focal point is set.
 - **A threat must be credible** (subgame-perfect) to deter — otherwise it's bluster.
 - **Mechanism design is the dual** of game analysis: design the game so the equilibrium is what you want, not what you have to enforce against incentives.
+- **Don't treat a class of players as monolithic.** Within-class heterogeneity is often the lever (it's what makes screening work).
+- **Pick one primary frame.** When several structures apply, lead with the one that points to the most distinctive recommendation — listing three dilutes the answer.
+- **Anchor magnitudes** when the recommendation depends on size of effect. Directional claims are cheap.
+- **BATNA applies to every player**, not just the user — the counterparty's outside option often predicts what they'll accept better than the payoff structure does.

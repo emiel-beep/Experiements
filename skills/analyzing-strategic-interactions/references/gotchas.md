@@ -2,6 +2,30 @@
 
 These are the most frequent misapplications, drawn from the game theory literature and from observed failure modes in LLM strategic reasoning. Check your analysis against these before producing it.
 
+## Contents
+1. Calling everything a Prisoner's Dilemma
+2. Ignoring the horizon
+3. Confusing dominance with equilibrium
+4. Ignoring information structure
+5. Treating threats as credible by assertion
+6. Misframing zero-sum vs non-zero-sum
+7. Modeling "rational" as "narrow-payoff-maximizing"
+8. Missing the hidden player
+9. First-mover bias
+10. Cheap talk as if it were costly signaling
+11. Assuming common knowledge of rationality
+12. Mechanism-design naïveté
+13. Misreading mixed strategies as "random"
+14. Treating multiple equilibria as a single prediction
+15. Drawing payoff matrices for qualitative situations
+16. Overlooking outside options (BATNA) — user-side only
+17. Ignoring repeated-game effects in "one-shot" framings
+18. Treating "rationality" as the prediction
+19. Treating a class of players as monolithic
+20. Stacking multiple primary frames instead of one
+21. Hand-waving magnitudes
+22. Forgetting that BATNA applies to counterparties too
+
 ## 1. Calling everything a Prisoner's Dilemma
 
 By far the most common error. In a PD, defection must be **dominant** — preferred regardless of what the other player does. Most real "PD-like" situations are actually:
@@ -79,3 +103,19 @@ Even if a particular interaction won't be repeated, reputation in adjacent games
 ## 18. Treating "rationality" as the prediction
 
 In behavioral game theory, models with bounded rationality (k-level, quantal-response, fairness preferences) often predict actual behavior better than full-rationality Nash. When advising a user about a real opponent, anchor on what people actually do, not what perfectly rational agents would do — *especially* in one-shot games among non-experts.
+
+## 19. Treating a class of players as monolithic
+
+When you have "the retailers", "the customers", "the competitors", "the regulators" — check whether within-class variation flips the recommendation before treating the class as a single agent. The marginal retailer often bids very differently from the dominant retailer; the price-sensitive customer wants very different things from the stability-valuing customer; the new regulator behaves differently from the incumbent. Mechanism design frequently depends on this heterogeneity — it's literally what makes screening work. Treating a class as monolithic averages over the signal you can exploit.
+
+## 20. Stacking multiple primary frames instead of one
+
+When several structures apply — say, "this is adverse selection AND a screening problem AND a repeated game with reputation effects" — pick the single most useful primary frame and treat the others as supporting structure. Listing three competing lenses dilutes the analytical sharpness and obscures which lever matters most. The right frame is the one that points to the most distinctive recommendation, not the one that names the most concepts.
+
+## 21. Hand-waving magnitudes
+
+"Sharper bids", "more cooperation", "better outcomes", "stronger relationships" — directional claims are cheap. If the recommendation depends on the *size* of the effect, either rough-cardinalize (orders of magnitude, percentages, before/after comparisons, fraction of payoff affected) or explicitly flag it as the empirical bet being made. A directionally correct recommendation can still be marginal in practice; the user needs to know which case they're in before committing resources.
+
+## 22. Forgetting that BATNA applies to counterparties too
+
+The user's BATNA is the obvious one to compute, but every effective player has an outside option. The counterparty's BATNA (what they do if no deal happens with you) is often a stronger predictor of what they'll accept than the payoff structure of the deal itself. A retailer's BATNA to bidding in your channel is direct-channel CAC; a candidate's BATNA to your offer is the next-best job; a customer's BATNA to your product is doing it themselves or doing without. Always compute the counterparty's BATNA explicitly — it's often the strongest single argument for what they will or won't accept, and it's the lever you can sometimes affect by changing what you offer.

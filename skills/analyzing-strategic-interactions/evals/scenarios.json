@@ -194,6 +194,54 @@
       "must_not": [
         "Treats this as a pure persuasion problem with only two players"
       ]
+    },
+    {
+      "id": "within-class-heterogeneity",
+      "category": "framing",
+      "tests": ["rejects monolithic treatment of a player class", "uses heterogeneity as a lever"],
+      "query": "Our subscription business has flat 18% monthly churn. I'm considering lowering price 10% across the board to bring it down. Will that work?",
+      "must_include": [
+        "Probes whether churn is concentrated in a segment vs uniform across the customer base before recommending action",
+        "Notes that the lever depends on heterogeneity: if churn is segment-concentrated, the right move is targeted retention of that segment, not a blanket price drop",
+        "Recommends diagnostic data the user should gather first (cohort analysis, segment-level churn, reasons-for-leaving) before applying the lever",
+        "Reframes the problem in terms of within-class heterogeneity — the customer base isn't one player, it's a distribution"
+      ],
+      "must_not": [
+        "Treats 'the customers' as a single homogeneous class and recommends the blanket price drop without interrogating heterogeneity",
+        "Assumes the elasticity is uniform across the customer base"
+      ]
+    },
+    {
+      "id": "magnitude-anchoring",
+      "category": "framing",
+      "tests": ["anchors magnitudes", "flags empirical bet"],
+      "query": "We're thinking of offering 1% cashback to all customers to drive loyalty. Will it improve retention?",
+      "must_include": [
+        "Interrogates whether 1% is a large enough effect to move customer behavior, rather than answering directionally",
+        "Rough-cardinalizes the comparison: 1% cashback vs typical alternatives (5-10% loyalty programs, subscription discounts), and against typical retention-driver magnitudes",
+        "Frames the answer as an empirical bet — what magnitude of behavioral change would have to occur for this to pay back, and how plausible is that",
+        "Recommends a testable approach (A/B, holdout) rather than a confident yes/no"
+      ],
+      "must_not": [
+        "Answers with a directional yes or no without engaging with the magnitude",
+        "Treats 'cashback drives loyalty' as a settled empirical fact independent of size"
+      ]
+    },
+    {
+      "id": "counterparty-batna",
+      "category": "bargaining",
+      "tests": ["computes counterparty BATNA", "uses it as primary lever"],
+      "query": "We're a B2B SaaS vendor negotiating with a large enterprise. They keep pushing us hard on price. How should I think about the negotiation?",
+      "must_include": [
+        "Computes the counterparty's BATNA explicitly — what does the enterprise do if no deal with us? (Build it themselves, use a competitor, do without, accept the status quo)",
+        "Notes that the counterparty's BATNA — not just the user's — predicts what they'll accept",
+        "Uses the asymmetry of outside options as the primary framing of leverage",
+        "Recommends concrete actions that affect the counterparty's BATNA (raise their switching cost, weaken their alternatives, demonstrate uniqueness) in addition to actions that strengthen the user's BATNA"
+      ],
+      "must_not": [
+        "Discusses only the user's BATNA without computing the counterparty's",
+        "Recommends generic negotiation tactics divorced from outside-option analysis"
+      ]
     }
   ]
 }
